@@ -1,0 +1,94 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 255 255 255;
+  --surface-raised: 255 255 255;
+  --surface-sunken: 247 247 245;
+  --bg: 247 247 245;
+  --fg: 22 22 19;
+  --fg-muted: 82 82 74;
+  --fg-subtle: 138 138 130;
+  --border-subtle: 237 237 234;
+  --border: 216 216 210;
+  --border-strong: 181 181 173;
+  --accent: 194 65 12;
+  --accent-soft: 254 215 170;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: 22 22 19;
+  --surface-raised: 38 38 31;
+  --surface-sunken: 12 12 10;
+  --bg: 12 12 10;
+  --fg: 247 247 245;
+  --fg-muted: 181 181 173;
+  --fg-subtle: 138 138 130;
+  --border-subtle: 38 38 31;
+  --border: 61 61 55;
+  --border-strong: 82 82 74;
+  --accent: 251 146 60;
+  --accent-soft: 124 45 18;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--bg));
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--border-strong));
+}
+
+input,
+select,
+textarea,
+button {
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(var(--fg-subtle));
+}
+
+/* Subtle focus ring (replaces default outline) */
+*:focus-visible {
+  outline: 2px solid rgb(var(--accent) / 0.5);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
